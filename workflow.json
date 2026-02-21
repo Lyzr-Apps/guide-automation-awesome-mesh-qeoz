@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Requirements",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Guide Orchestrator",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Research Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "writing_agent",
+      "type": "Agent",
+      "label": "Writing Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "diagram_agent",
+      "type": "Agent",
+      "label": "Diagram Generator",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Implementation Guide",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "writing_agent" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "output_node", "target": "diagram_agent" }
+  ],
+  "agents": {
+    "research_agent": {
+      "agent_id": "69995b80bdf6b4ca4c1bed44",
+      "name": "Research Agent",
+      "description": "Searches the web for best practices, technical specifications, and procedural standards relevant to the implementation topic",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "type": "text",
+      "managed_by": "manager_agent"
+    },
+    "writing_agent": {
+      "agent_id": "69995b80a63b170a3b816fc0",
+      "name": "Writing Agent",
+      "description": "Produces a structured, step-by-step implementation guide using research findings and user requirements",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "type": "text",
+      "managed_by": "manager_agent"
+    },
+    "manager_agent": {
+      "agent_id": "69995b90bdf6b4ca4c1bed4d",
+      "name": "Guide Orchestrator",
+      "description": "Coordinates research and writing sub-agents, routes the user's requirements to each, and aggregates the final structured implementation guide",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "type": "file",
+      "file_output": true,
+      "is_manager": true,
+      "managed_agents": ["69995b80bdf6b4ca4c1bed44", "69995b80a63b170a3b816fc0"]
+    },
+    "diagram_agent": {
+      "agent_id": "69995b9d0ab3a50ca2485394",
+      "name": "Diagram Generator Agent",
+      "description": "Generates process flowcharts, architecture diagrams, and step illustrations based on the generated guide content",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.4,
+      "top_p": 1,
+      "type": "image",
+      "image_output_config": {
+        "model": "dall-e-3"
+      }
+    }
+  }
+}

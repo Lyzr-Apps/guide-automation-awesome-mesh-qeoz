@@ -1,0 +1,42 @@
+{
+  "app_name": "Implementation Guide Automation Hub",
+  "status": "agents_created",
+  "agent_ids": {
+    "research_agent": "69995b80bdf6b4ca4c1bed44",
+    "writing_agent": "69995b80a63b170a3b816fc0",
+    "manager_agent": "69995b90bdf6b4ca4c1bed4d",
+    "diagram_agent": "69995b9d0ab3a50ca2485394"
+  },
+  "primary_agent_id": "69995b90bdf6b4ca4c1bed4d",
+  "agent_configs": {
+    "69995b90bdf6b4ca4c1bed4d": {
+      "name": "Guide Orchestrator",
+      "type": "manager",
+      "file_output": true,
+      "managed_agents": ["69995b80bdf6b4ca4c1bed44", "69995b80a63b170a3b816fc0"]
+    },
+    "69995b80bdf6b4ca4c1bed44": {
+      "name": "Research Agent",
+      "type": "text",
+      "sub_agent_of": "69995b90bdf6b4ca4c1bed4d"
+    },
+    "69995b80a63b170a3b816fc0": {
+      "name": "Writing Agent",
+      "type": "text",
+      "sub_agent_of": "69995b90bdf6b4ca4c1bed4d"
+    },
+    "69995b9d0ab3a50ca2485394": {
+      "name": "Diagram Generator Agent",
+      "type": "image",
+      "image_output_config": {
+        "model": "dall-e-3"
+      }
+    }
+  },
+  "response_schemas": {
+    "research_agent": "response_schemas/research_agent_response.json",
+    "writing_agent": "response_schemas/writing_agent_response.json",
+    "manager_agent": "response_schemas/guide_orchestrator_response.json",
+    "diagram_agent": "response_schemas/diagram_generator_agent_response.json"
+  }
+}

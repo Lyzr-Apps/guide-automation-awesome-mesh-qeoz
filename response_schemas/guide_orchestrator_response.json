@@ -1,0 +1,34 @@
+{
+  "agent_name": "Guide Orchestrator",
+  "agent_id": "69995b90bdf6b4ca4c1bed4d",
+  "description": "Coordinates research and writing sub-agents, routes the user's requirements to each, and aggregates the final structured implementation guide",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "title": "string",
+    "overview": "string",
+    "prerequisites": "string",
+    "step_by_step_procedure": "string",
+    "validation": "string",
+    "troubleshooting": "string",
+    "research_sources": "string"
+  },
+  "example_response": {
+    "title": "sample string",
+    "overview": "sample string",
+    "prerequisites": "sample string",
+    "step_by_step_procedure": "sample string",
+    "validation": "sample string",
+    "troubleshooting": "sample string",
+    "research_sources": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

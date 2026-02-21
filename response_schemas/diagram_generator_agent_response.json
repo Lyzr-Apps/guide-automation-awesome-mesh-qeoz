@@ -1,0 +1,26 @@
+{
+  "agent_name": "Diagram Generator Agent",
+  "agent_id": "69995b9d0ab3a50ca2485394",
+  "description": "Generates process flowcharts, architecture diagrams, and step illustrations based on the generated guide content",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "diagram_description": "string",
+    "diagram_type": "string",
+    "diagram_elements": "string"
+  },
+  "example_response": {
+    "diagram_description": "sample string",
+    "diagram_type": "sample string",
+    "diagram_elements": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}
